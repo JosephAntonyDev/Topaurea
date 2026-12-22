@@ -1,20 +1,21 @@
-# Artwork sources
+# Ilustraciones y portadas
 
-Existing character and film artwork has been retained and served locally. Broken game artwork was replaced with official Steam store artwork.
-
-- goku-ultra-instinct.png: https://static.wikia.nocookie.net/dragonballfighterz/images/5/58/Goku_%28Ultra_Instinct%29_Artwork.png
-- gojo-satoru.jpg: https://media.kitsu.app/character/105898/image/8a8a441392fe5191c2449460e7338ce6.jpg
-- garou.jpg: https://media.kitsu.app/characters/images/84805/original.jpg
-- kakashi-hatake.jpg: https://media.kitsu.app/characters/images/219/original.jpg
-- sylphiette-greyrat.png: https://static.wikia.nocookie.net/mushokutensei/images/c/cf/MT-AN-S3P1v2-Sylphiette-FullBody.png
-- william-james-moriarty.jpg: https://static.wikia.nocookie.net/moriarty-the-patriot/images/b/b5/PostTS_William.jpg
-- lelouch-vi-britannia.jpg: https://media.kitsu.app/characters/images/16460/original.jpg
-- killua-zoldyck.jpg: https://media.kitsu.app/characters/images/2818/original.jpg
-- rick-sanchez.png: https://static.wikia.nocookie.net/rickandmorty/images/a/a6/Rick_Sanchez.png
-- x-to-be-hero-x.png: https://tbhx.net/assets/img/character/main/chara1.png
-- spiderman-peter-parker.jpg: https://static.wikia.nocookie.net/marveldatabase/images/7/71/Peter_Parker_%28Earth-616%29_from_Amazing_Spider-Man_Vol_5_15_Cover.jpg
-- elden-ring.jpg: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg
-- red-dead-redemption-2.jpg: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900.jpg
-- nier-automata.jpg: https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/library_600x900.jpg
-- interstellar.jpg: https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg
-- blade-runner-2049.jpg: https://image.tmdb.org/t/p/w780/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+- goku-ultra-instinct — https://pbs.twimg.com/media/DXZ3iHGVAAAmvH0?format=jpg
+- gojo-satoru — https://haowallpaper.com/link/common/file/previewFileImg/15787726399836480
+- garou — https://statico.soapcentral.com/editor/2025/11/5690f-17633579816486.jpg
+- kakashi-hatake — https://wallpapers.com/images/featured/sad-kakashi-t1mfmgy5lwo0j4v6.jpg
+- sylphiette-greyrat — https://w.wallhaven.cc/full/we/wallhaven-wemxxp.jpg
+- william-james-moriarty — https://s1.zerochan.net/William.James.Moriarty.600.3488885.jpg
+- lelouch-vi-britannia — https://wakuwafu.files.wordpress.com/2014/10/code-geass-hd-images-3-hd-wallpapers.jpg
+- killua-zoldyck — https://getwallpapers.com/wallpaper/full/e/e/6/33577.jpg
+- rick-sanchez — https://cdn.sweezy-wallpapers.com/wallpapers/0245bdc8-2977-4b92-a928-ab6708cd009c/rick-sanchez-stepping-through-interdimensional-portal-neon-desktop-wallpaper.jpg
+- x-to-be-hero-x — https://static.deltiasgaming.com/2025/04/X.jpg
+- spiderman-peter-parker — https://cdn.wallpapersafari.com/23/4/FS5QdO9.webp
+- elden-ring — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg
+- red-dead-redemption-2 — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900.jpg
+- nier-automata — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/library_600x900.jpg
+- interstellar — https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg
+- blade-runner-2049 — https://image.tmdb.org/t/p/w780/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+- goku-ultra-instinct (panorámica) — https://miro.medium.com/1%2AZhUvXJlR5PgeDCh678xnUQ.png
+- elden-ring (panorámica) — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg
+- interstellar (panorámica) — https://image.tmdb.org/t/p/original/xJHokMbljvjADYdit5fK5VQsXEG.jpg

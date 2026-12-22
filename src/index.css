@@ -1,21 +1,63 @@
 @import "tailwindcss";
-
-:root { font-family: 'DM Sans', sans-serif; color: #242620; background: #f7f6f2; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --paper: #f7f6f2; --ink: #242620; --muted: #777970; --line: #e1e1d8; --yellow: #eacd57; --serif: 'Instrument Serif', Georgia, serif; }
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
-button, input, select, textarea { font: inherit; }
-button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
-button { color: inherit; }
-button:disabled { opacity: .55; cursor: wait; }
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { outline-offset: 4px; }
-:focus-visible { outline: 2px solid #947726; outline-offset: 4px; }
-button { border: 0; }
-svg { flex-shrink: 0; }
-::selection { background: #ead16a; color: #20221c; }
-html { scroll-behavior: smooth; scroll-padding-top: 30px; }
-::-webkit-scrollbar { width: 7px; height: 5px; }
-::-webkit-scrollbar-thumb { background: #c5c6bb; border-radius: 9px; }
-::-webkit-scrollbar-track { background: var(--paper); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } html { scroll-behavior: auto; } }
+@font-face {
+  font-family: DM;
+  src: url("/fonts/dm-sans-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Bebas;
+  src: url("/fonts/bebas-neue-latin-400-normal.woff2");
+  font-display: swap;
+}
+:root {
+  font-family: DM, Arial, sans-serif;
+  background: #0c0d11;
+  color: #f6f6f8;
+  --bg: #0c0d11;
+  --orange: #ff723c;
+  --line: #2c2e35;
+  --muted: #aaaeba;
+  --serif: Bebas, Impact, sans-serif;
+  --paper: #16171e;
+  --ink: white;
+  --yellow: var(--orange);
+  color-scheme: dark;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+a,
+select {
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+button:active {
+  transform: scale(0.97);
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+}
+::selection {
+  background: var(--orange);
+  color: black;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

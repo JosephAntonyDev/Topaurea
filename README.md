@@ -1,6 +1,6 @@
 # Topáurea — Un universo propio
 
-Un archivo personal de personajes, videojuegos y cine, con una identidad editorial: papel marfil, tinta oscura, acento áureo y tipografía DM Sans + Instrument Serif.
+Un archivo personal de personajes, videojuegos y cine, con una identidad editorial: portadas panorámicas, fondo oscuro, acento naranja y tipografía DM Sans + Bebas Neue.
 
 ## Desarrollo
 
@@ -37,4 +37,4 @@ React 19, TypeScript y Vite. No requiere servidor de datos ni cuenta.
 
 Los favoritos y las colecciones propias se guardan en localStorage de este navegador. Para conservar o trasladar una colección, utiliza **Compartir colección → Exportar JSON**. Los datos anteriores de Topáurea/AuraVault siguen siendo compatibles.
 
-Las fuentes se cargan desde Google Fonts, con alternativas del sistema. Las imágenes iniciales se sirven localmente; una colección importada puede enlazar imágenes externas.
+Las fuentes WOFF2 y las imágenes WebP se sirven localmente. Las tarjetas seleccionan entre 320 y 640 px y las portadas panorámicas entre 800 y 1600 px. Las fuentes de las ilustraciones están en public/artwork/SOURCES.md; una colección importada puede enlazar imágenes externas.
