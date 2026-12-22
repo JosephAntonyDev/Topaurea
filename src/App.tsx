@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useLayoutEffect, useRef } from "react";
 import {
   ArrowUpRight,
   ArrowDownUp,
@@ -32,6 +32,37 @@ const views = [
 const categoryFromUrl = () =>
   new URLSearchParams(location.search).get("coleccion") || "characters";
 
+// Keep the last painted scene behind the incoming artwork, even on slow links.
+function Backdrop({ item }: { item: TopItem }) {
+  const [visible, setVisible] = useState(item);
+  const changing = !!item.imageUrl && visible.imageUrl !== item.imageUrl;
+  return (
+    <>
+      {changing && (
+        <div className="scene" key={visible.imageUrl} aria-hidden>
+          <Artwork item={visible} priority wide />
+        </div>
+      )}
+      <div
+        key={item.imageUrl}
+        className={changing ? "scene incoming" : "scene"}
+        onLoadCapture={(event) => {
+          if (!changing) return;
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setVisible(item);
+            return;
+          }
+          event.currentTarget.classList.add("ready");
+        }}
+        onErrorCapture={() => setVisible(item)}
+        onAnimationEnd={() => setVisible(item)}
+      >
+        <Artwork item={item} priority wide />
+      </div>
+    </>
+  );
+}
+
 export function App() {
   const detail = useItemDetailViewModel();
   const vm = useCategoryViewModel(categoryFromUrl(), detail.favoriteIds);
@@ -62,6 +93,34 @@ export function App() {
         )
         .slice(0, 3)
     : vm.displayItems;
+
+  const gallery = useRef<HTMLDivElement>(null);
+  const positions = useRef(new Map<Element, DOMRect>());
+  function captureOrder() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const card of gallery.current?.children ?? []) {
+      positions.current.set(card, card.getBoundingClientRect());
+    }
+  }
+  useLayoutEffect(() => {
+    const before = positions.current;
+    if (!before.size) return;
+    const moves = Array.from(before, ([card, start]) => {
+      card.getAnimations().forEach((animation) => animation.cancel());
+      return { card, start };
+    }).filter(({ card }) => card.isConnected)
+      .map(({ card, start }) => ({ card, start, end: card.getBoundingClientRect() }));
+    before.clear();
+    for (const { card, start, end } of moves) {
+      const x = start.left - end.left;
+      const y = start.top - end.top;
+      if ((!x && !y) || end.bottom < 0 || end.top > innerHeight) continue;
+      card.animate(
+        [{ transform: `translate(${x}px, ${y}px)` }, { transform: "none" }],
+        { duration: 410, easing: "cubic-bezier(.2,.75,.2,1)" },
+      );
+    }
+  });
 
   function reset() {
     vm.setSearchQuery("");
@@ -248,20 +307,18 @@ export function App() {
             aria-label="Destacados"
             aria-roledescription="carrusel"
           >
-            <div className="scene" key={hero.id}>
-              <Artwork item={hero} priority wide />
-            </div>
+            <Backdrop key={hero.imageUrl ? "art" : "fallback"} item={hero} />
             <div className="wrap cover">
               <div className="story" aria-live="polite" aria-atomic="true">
-                <div className="kicker">
+                <div className="kicker" key={"work-" + hero.id}>
                   <Crown size={19} fill="currentColor" /> Top {hero.rank}
                   <i />
                   {hero.work}
                 </div>
-                <h2 className={hero.title.length > 12 ? "long" : ""}>
+                <h2 key={hero.id} className={hero.title.length > 12 ? "long" : ""}>
                   {hero.title}
                 </h2>
-                <p>
+                <p key={"quote-" + hero.id}>
                   {hero.quote
                     ? "“" + hero.quote + "”"
                     : hero.whyFavorite || hero.subtitle}
@@ -339,9 +396,10 @@ export function App() {
                   <select
                     value={vm.sortBy}
                     aria-label="Ordenar"
-                    onChange={(e) =>
-                      vm.setSortBy(e.target.value as typeof vm.sortBy)
-                    }
+                    onChange={(e) => {
+                      captureOrder();
+                      vm.setSortBy(e.target.value as typeof vm.sortBy);
+                    }}
                   >
                     <option value="rank">Posición</option>
                     <option value="name">Nombre</option>
@@ -375,7 +433,7 @@ export function App() {
             </div>
           </div>
           {(filters || vm.selectedTag) && (
-            <div className="chips">
+            <div className="chips" onClickCapture={captureOrder}>
               {filters && (
                 <button
                   aria-pressed={!vm.selectedTag}
@@ -428,7 +486,7 @@ export function App() {
               </button>
             </div>
           ) : (
-            <div className={"gallery " + vm.viewMode}>
+            <div ref={gallery} key={vm.viewMode + category?.id} className={"gallery " + vm.viewMode}>
               {results.map((item) => (
                 <article key={item.id} className="tile">
                   <div className="poster">

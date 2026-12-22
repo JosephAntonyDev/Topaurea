@@ -386,7 +386,19 @@ export function CollectionDialogs({
   const open = !!dialog || !!item;
   const [copyState, setCopyState] = useState(false);
   const [shareError, setShareError] = useState("");
-  const close = () => {
+  const close = async () => {
+    const modal = ref.current;
+    if (modal?.classList.contains("closing")) return;
+    if (modal?.open && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      modal.classList.add("closing");
+      const exit = modal.animate(
+        [{ opacity: 0, transform: "translateY(10px) scale(.985)" }],
+        { duration: 155, easing: "ease-in", fill: "forwards" },
+      );
+      await exit.finished.catch(() => {});
+      modal.classList.remove("closing");
+      exit.cancel();
+    }
     if (item) detail.closeDetail();
     else onClose();
     setCopyState(false);

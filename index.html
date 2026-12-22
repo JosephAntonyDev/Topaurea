@@ -4,6 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Start the selected cover in parallel with the application bundle.
+      {
+        const id = new URLSearchParams(location.search).get("coleccion") || "characters";
+        const covers = {
+          characters: "goku-ultra-instinct",
+          cinema: "interstellar",
+          videogames: "elden-ring",
+        };
+        if (Object.hasOwn(covers, id)) {
+          const base = "/artwork/" + covers[id] + "-wide-";
+          const link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.fetchPriority = "high";
+          link.imageSizes = "(max-width: 700px) 100vw, 78vw";
+          link.imageSrcset = base + "800.webp 800w, " + base + "1600.webp 1600w";
+          document.head.append(link);
+        }
+      }
+    </script>
     <meta name="description" content="Un universo propio. Colecciona los personajes, videojuegos e historias que te definen. Tu criterio es el único algoritmo." />
     <meta name="theme-color" content="#0c0d11" />
     <link rel="preload" as="font" href="/fonts/dm-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin>

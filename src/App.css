@@ -12,7 +12,7 @@
   overscroll-behavior: contain;
 }
 .editorial-dialog[open] {
-  animation: enter 0.3s ease both;
+  animation: unfold 380ms var(--ease-out);
 }
 .editorial-dialog::backdrop {
   background: #1c241db3;
@@ -54,6 +54,7 @@
   grid-template-columns: 36% 64%;
 }
 .detail-art {
+  overflow: hidden;
   background: #dce0ce;
   min-height: 100%;
   position: relative;
@@ -421,7 +422,9 @@ nav button[aria-current],
 nav button:hover {
   color: white;
 }
-nav button[aria-current]::after {
+nav button:not(:last-child)::after {
+  transform: scaleX(0);
+  transition: transform 360ms var(--ease-out);
   content: "";
   position: absolute;
   bottom: 0;
@@ -429,6 +432,9 @@ nav button[aria-current]::after {
   right: 0;
   height: 3px;
   background: var(--orange);
+}
+nav button[aria-current]::after {
+  transform: scaleX(1);
 }
 nav button:last-child {
   width: 32px;
@@ -487,9 +493,7 @@ nav button:last-child {
   inset: 0;
   z-index: -1;
 }
-.scene {
-  animation: reveal 0.45s ease;
-}
+
 .scene img {
   width: 80%;
   margin-left: auto;
@@ -521,7 +525,6 @@ nav button:last-child {
 .story {
   margin: auto 0;
   max-width: 48%;
-  animation: enter 0.45s ease;
   overflow-wrap: anywhere;
 }
 .kicker {
@@ -601,22 +604,21 @@ nav button:last-child {
   gap: 7px;
 }
 .steps button {
-  width: 24px;
+  width: 34px;
   height: 42px;
   display: grid;
   align-items: center;
-  transition: width 0.25s;
 }
 .steps button:after {
   content: "";
   height: 4px;
   border-radius: 4px;
   background: #ffffff50;
-}
-.steps button[aria-pressed="true"] {
-  width: 52px;
+  transform: scaleX(.65);
+  transition: transform 360ms var(--ease-out), background-color 240ms;
 }
 .steps button[aria-pressed="true"]:after {
+  transform: scaleX(1);
   background: var(--orange);
 }
 .arrows {
@@ -729,7 +731,7 @@ nav button:last-child {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s;
+  transition: transform 650ms var(--ease-out);
 }
 .poster:after {
   content: "";
@@ -741,9 +743,7 @@ nav button:last-child {
   box-shadow: inset 0 0 0 1px #ffffff12;
   border-radius: inherit;
 }
-.tile:hover img {
-  transform: scale(1.045);
-}
+
 .place {
   position: absolute;
   top: 14px;
@@ -901,17 +901,6 @@ footer .brand {
   width: max-content;
   max-width: 94vw;
   box-shadow: 0 4px 25px #0006;
-}
-@keyframes enter {
-  from {
-    opacity: 0.35;
-    transform: translateY(8px);
-  }
-}
-@keyframes reveal {
-  from {
-    opacity: 0.5;
-  }
 }
 .editorial-dialog {
   border-color: #373943;
@@ -1265,4 +1254,66 @@ footer .brand {
 }
 .detail-dialog .dialog-close {
   margin-bottom: -60px;
+}
+
+/* Motion stays inside the grid tracks. No animated heights or widths. */
+:root {
+  --ease-out: cubic-bezier(.18,.8,.2,1);
+  scrollbar-gutter: stable;
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 12px; }
+}
+@keyframes dissolve {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes settle {
+  from { transform: scale(1.045); }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(16px) scale(.975); }
+}
+@keyframes bookmark {
+  35% { transform: translateY(-2px) scale(1.22); }
+  65% { transform: scale(.93); }
+}
+@keyframes dismiss {
+  to { opacity: 0; translate: 0 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene.incoming { opacity: 0; }
+  .scene.incoming.ready { animation: dissolve 480ms ease-in-out forwards; }
+  .scene.incoming.ready img { animation: settle 480ms var(--ease-out); }
+  .story > :is(.kicker,h2,p), .hero-actions, .pager,
+  .search, .chips, .empty, .notice:not(:empty) {
+    animation: rise 420ms var(--ease-out) backwards;
+  }
+  .story h2 { animation-delay: 45ms; }
+  .story p { animation-delay: 85ms; }
+  .hero-actions { animation-delay: 125ms; }
+  .pager { animation-delay: 155ms; }
+  .notice:not(:empty) {
+    animation: rise 260ms var(--ease-out), dismiss 180ms 2020ms ease-in forwards;
+  }
+  .tile { animation: rise 380ms var(--ease-out) backwards; }
+  .tile:nth-child(2) { animation-delay: 35ms; }
+  .tile:nth-child(3) { animation-delay: 70ms; }
+  .tile:nth-child(4) { animation-delay: 105ms; }
+  .tile:nth-child(5) { animation-delay: 140ms; }
+  .editorial-dialog[open]::backdrop { animation: dissolve 260ms ease-out; }
+  .editorial-dialog.closing::backdrop { animation: dissolve 155ms ease-in reverse both; }
+  .detail-art img { animation: settle 620ms var(--ease-out); }
+  .detail-layout .dialog-body { animation: rise 420ms 65ms var(--ease-out) backwards; }
+  .save[aria-pressed="true"] svg { animation: bookmark 400ms ease-out; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tile:hover img, .tile:focus-within img { transform: scale(1.05); }
+  .arrows svg, .hero-actions .button svg, .brand-mark {
+    transition: transform 320ms var(--ease-out);
+  }
+  .hero-actions .button:hover svg { transform: translate(2px,-2px); }
+  .arrows button:first-of-type:hover svg { transform: translateX(-3px); }
+  .arrows button:last-of-type:hover svg { transform: translateX(3px); }
+  .brand:hover .brand-mark { transform: translateY(-2px) rotate(-6deg); }
 }
