@@ -17,6 +17,7 @@ export function useItemDetailViewModel() {
   });
 
   const openDetail = useCallback((item: TopItem) => {
+    setCopiedQuote(false);
     setSelectedItem(item);
   }, []);
 

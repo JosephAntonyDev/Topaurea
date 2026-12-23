@@ -3,6 +3,8 @@ import {
   ArrowUpRight,
   Bookmark,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Download,
   Music2,
@@ -383,6 +385,28 @@ export function CollectionDialogs({
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const item = detail.selectedItem;
+  const gesture = useRef<{ x: number; y: number; time: number } | null>(null);
+  // The featured item may be outside the current filter, or just removed from favorites.
+  const index = item ? items.findIndex(entry => entry.id === item.id) : -1;
+  const sequence = item && index < 0 ? [item, ...items] : items;
+  const position = Math.max(0, index);
+  const canBrowse = !!item && sequence.length > 1;
+  const move = (step: number) => {
+    const modal = ref.current;
+    if (!modal || !canBrowse || modal.classList.contains("closing")) return;
+    const next = (position + step + sequence.length) % sequence.length;
+    detail.openDetail(sequence[next]);
+    modal.scrollTop = 0;
+    const panel = modal.querySelector(".detail-layout");
+    if (panel && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      panel.getAnimations().forEach(animation => animation.cancel());
+      panel.animate(
+        [{ opacity: .35, transform: `translateX(${step * 32}px)` },
+         { opacity: 1, transform: "translateX(0)" }],
+        { duration: 380, easing: "cubic-bezier(.18,.8,.2,1)" },
+      );
+    }
+  };
   const open = !!dialog || !!item;
   const [copyState, setCopyState] = useState(false);
   const [shareError, setShareError] = useState("");
@@ -444,6 +468,31 @@ export function CollectionDialogs({
       ref={ref}
       className={`editorial-dialog ${item ? "detail-dialog" : ""}`}
       aria-labelledby="active-dialog-title"
+      onKeyDown={event => {
+        if (!canBrowse || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        if (!event.repeat) move(event.key === "ArrowLeft" ? -1 : 1);
+      }}
+      onTouchStart={event => {
+        const touch = event.touches[0];
+        gesture.current = canBrowse && event.touches.length === 1
+          ? { x: touch.clientX, y: touch.clientY, time: event.timeStamp }
+          : null;
+      }}
+      onTouchCancel={() => { gesture.current = null; }}
+      onTouchEnd={event => {
+        const start = gesture.current;
+        gesture.current = null;
+        if (!start || event.touches.length) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        const threshold = event.timeStamp - start.time < 260 ? 30 : 56;
+        if (Math.abs(dx) >= Math.max(threshold, Math.abs(dy) * 1.5)) {
+          move(dx < 0 ? 1 : -1);
+        }
+      }}
       onCancel={(event) => {
         event.preventDefault();
         close();
@@ -734,6 +783,23 @@ export function CollectionDialogs({
           </p>
         </div>
       ) : null}
+      {canBrowse && (
+        <div className="detail-pager" role="group" aria-label="Navegar por las fichas">
+          <button aria-label="Ficha anterior" aria-keyshortcuts="ArrowLeft" onClick={() => move(-1)}>
+            <ChevronLeft size={20} /> Anterior
+          </button>
+          <span aria-live="polite" aria-atomic="true">
+            <span className="sr-only">{item.title}, ficha </span>
+            {String(position + 1).padStart(2, "0")}
+            <span aria-hidden="true"> / </span>
+            <span className="sr-only"> de </span>
+            {String(sequence.length).padStart(2, "0")}
+          </span>
+          <button aria-label="Ficha siguiente" aria-keyshortcuts="ArrowRight" onClick={() => move(1)}>
+            Siguiente <ChevronRight size={20} />
+          </button>
+        </div>
+      )}
     </dialog>
   );
 }

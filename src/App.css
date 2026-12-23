@@ -1509,3 +1509,52 @@ footer button:hover { color: white; }
   .detail-extra { border-top: 1px solid var(--line); padding-top: 22px; }
   .detail-dialog .detail-stats small { font-size: 10px; }
 }
+
+/* Keep the controls stationary while the selected sheet changes. */
+.detail-dialog:has(.detail-pager) {
+  --pager-height: calc(68px + env(safe-area-inset-bottom));
+  height: min(780px, 92dvh);
+  padding-bottom: 0;
+  touch-action: pan-y pinch-zoom;
+  overflow-x: hidden;
+  scroll-padding-block: 64px var(--pager-height);
+  overflow-anchor: none;
+}
+.detail-dialog:has(.detail-pager) .detail-layout {
+  min-height: calc(100% - var(--pager-height));
+  display: flex;
+  flex-direction: column;
+}
+.detail-dialog:has(.detail-pager) .detail-cover { flex: 1 0 auto; }
+.detail-pager {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--pager-height);
+  padding: 0 var(--gutter) env(safe-area-inset-bottom);
+  background: #15161dfc;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 650;
+}
+.detail-pager button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.detail-pager button:last-child { justify-self: end; }
+.detail-pager svg, .detail-pager button:hover { color: var(--orange); }
+.detail-pager > span { font-variant-numeric: tabular-nums; color: #c6c8d1; }
+.detail-pager [aria-hidden="true"] { color: var(--orange); }
+@media (max-width: 700px) {
+  .detail-dialog:has(.detail-pager) { height: 95dvh; }
+  .detail-dialog:has(.detail-pager) .detail-cover { flex: none; }
+  .detail-pager { font-size: 13px; }
+  .detail-pager button { gap: 2px; }
+}
