@@ -80,6 +80,78 @@
         "depth": 98,
         "aura": 99
       }
+    },
+    {
+      "id": "el-mentalista",
+      "rank": 3,
+      "title": "El mentalista",
+      "subtitle": "El arte de observar",
+      "work": "Bruno Heller",
+      "quote": "",
+      "whyFavorite": "Patrick Jane convierte un silencio o una sonrisa fuera de lugar en una pista. Detrás del espectáculo hay una búsqueda de justicia muy personal.",
+      "imageUrl": "/artwork/el-mentalista.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Serie",
+        "Crimen",
+        "Misterio"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "rick-y-morty",
+      "rank": 4,
+      "title": "Rick y Morty",
+      "subtitle": "Una familia en el multiverso",
+      "work": "Dan Harmon / Justin Roiland",
+      "quote": "",
+      "whyFavorite": "Los universos paralelos permiten escapar de casi todo, salvo de las consecuencias de convivir con la propia familia.",
+      "imageUrl": "/artwork/rick-y-morty.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Serie",
+        "Animación",
+        "Ciencia ficción"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "el-juego-del-calamar",
+      "rank": 5,
+      "title": "El juego del calamar",
+      "subtitle": "Juegos de infancia, apuestas mortales",
+      "work": "Hwang Dong-hyuk",
+      "quote": "",
+      "whyFavorite": "El contraste entre los patios de colores y la desesperación de los jugadores vuelve inquietante hasta el juego más sencillo.",
+      "imageUrl": "/artwork/el-juego-del-calamar.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Serie",
+        "Suspenso",
+        "Supervivencia"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "el-muro-negro",
+      "rank": 6,
+      "title": "El muro negro",
+      "subtitle": "Una salida entre vecinos",
+      "work": "Philip Koch",
+      "quote": "",
+      "whyFavorite": "Una barrera inexplicable encierra a Tim y Olivia en su edificio. Entender cómo funciona exige confiar en vecinos que apenas conocen.",
+      "imageUrl": "/artwork/el-muro-negro.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Película",
+        "Misterio",
+        "Ciencia ficción"
+      ],
+      "personalityTraits": []
     }
   ]
 }

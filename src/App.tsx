@@ -8,6 +8,10 @@ import {
   ChevronRight,
   Crown,
   Grid2X2,
+  Gamepad2,
+  Film,
+  Users,
+  Layers,
   List,
   Plus,
   Search,
@@ -94,6 +98,29 @@ export function App() {
         .slice(0, 3)
     : vm.displayItems;
 
+  const [mobile, setMobile] = useState(() => matchMedia("(max-width: 600px)").matches);
+  useEffect(() => {
+    const query = matchMedia("(max-width: 600px)");
+    const resize = () => setMobile(query.matches);
+    query.addEventListener("change", resize);
+    return () => query.removeEventListener("change", resize);
+  }, []);
+  const size = mobile ? 8 : 20;
+  const pages = Math.ceil(results.length / size);
+  const scope = JSON.stringify([category?.id, vm.viewMode, vm.sortBy, vm.searchQuery, vm.selectedTag, favorites, size]);
+  const [pagination, setPagination] = useState({scope, page: 1});
+  if (pagination.scope !== scope) setPagination({scope, page: 1});
+  const page = pagination.scope === scope ? Math.min(pagination.page, pages || 1) : 1;
+  const visibleItems = results.slice((page - 1) * size, page * size);
+  function goToPage(next: number) {
+    setPagination({scope, page: next});
+    requestAnimationFrame(() => {
+      const catalog = document.getElementById("collection");
+      catalog?.querySelector("h1")?.focus({preventScroll:true});
+      catalog?.scrollIntoView({block:"start"});
+    });
+  }
+  const swipe = useRef<{x:number; y:number; time:number} | null>(null);
   const gallery = useRef<HTMLDivElement>(null);
   const positions = useRef(new Map<Element, DOMRect>());
   function captureOrder() {
@@ -123,6 +150,7 @@ export function App() {
   });
 
   function reset() {
+    setPagination({scope, page: 1});
     vm.setSearchQuery("");
     vm.setSelectedTag(null);
     vm.setShowFavoritesOnly(false);
@@ -227,7 +255,8 @@ export function App() {
                 aria-current={category?.id === c.id ? "page" : undefined}
                 onClick={() => select(c.id)}
               >
-                {c.id === "cinema" ? "Cine y series" : c.shortName || c.name}
+                {c.id === "cinema" ? <Film /> : c.id === "videogames" ? <Gamepad2 /> : c.id === "characters" ? <Users /> : <Layers />}
+                <span>{c.id === "cinema" ? "Cine y series" : c.shortName || c.name}</span>
               </button>
             ))}
             <button
@@ -236,6 +265,7 @@ export function App() {
               onClick={() => setDialog("create")}
             >
               <Plus size={18} />
+              <span className="new-label">Nueva</span>
             </button>
           </nav>
           <div className="actions">
@@ -304,6 +334,23 @@ export function App() {
         {hero && !favorites && !search && (
           <section
             className="spot"
+            onTouchStart={(e) => {
+              const t = e.touches[0];
+              swipe.current = e.touches.length === 1 && highlights.length > 1 && !(e.target as Element).closest("button")
+                ? {x:t.clientX,y:t.clientY,time:e.timeStamp} : null;
+            }}
+            onTouchCancel={() => { swipe.current = null; }}
+            onTouchEnd={(e) => {
+              const start = swipe.current;
+              swipe.current = null;
+              if (!start || e.touches.length) return;
+              const t = e.changedTouches[0];
+              const dx = t.clientX - start.x;
+              const dy = t.clientY - start.y;
+              const threshold = e.timeStamp - start.time < 260 ? 30 : 56;
+              if (Math.abs(dx) < Math.max(threshold, Math.abs(dy) * 1.5)) return;
+              setSlide(i => (i + highlights.length - Math.sign(dx)) % highlights.length);
+            }}
             aria-label="Destacados"
             aria-roledescription="carrusel"
           >
@@ -379,7 +426,7 @@ export function App() {
           aria-label="Colección"
         >
           <div className="tools">
-            <h1>
+            <h1 tabIndex={-1}>
               {favorites
                 ? "Favoritos"
                 : search
@@ -486,8 +533,8 @@ export function App() {
               </button>
             </div>
           ) : (
-            <div ref={gallery} key={vm.viewMode + category?.id} className={"gallery " + vm.viewMode}>
-              {results.map((item) => (
+            <div ref={gallery} key={vm.viewMode + category?.id + page} className={"gallery " + vm.viewMode}>
+              {visibleItems.map((item) => (
                 <article key={item.id} className="tile">
                   <div className="poster">
                     <Artwork item={item} />
@@ -504,6 +551,15 @@ export function App() {
                   {save(item)}
                 </article>
               ))}
+            </div>
+          )}
+          {pages > 1 && (
+            <div className="pagination" role="navigation" aria-label="Páginas del ranking">
+              <button disabled={page === 1} aria-label="Página anterior" onClick={() => goToPage(page - 1)}><ChevronLeft /></button>
+              {Array.from({ length: Math.min(3, pages) }, (_, i) => Math.max(1, Math.min(page - 1, pages - 2)) + i).map(n =>
+                <button key={n} aria-label={`Página ${n} de ${pages}`} aria-current={page === n ? "page" : undefined} onClick={() => goToPage(n)}>{n}</button>
+              )}
+              <button disabled={page === pages} aria-label="Página siguiente" onClick={() => goToPage(page + 1)}><ChevronRight /></button>
             </div>
           )}
           {vm.isCurrentCategoryCustom && (

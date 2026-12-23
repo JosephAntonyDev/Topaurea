@@ -114,6 +114,114 @@
         "depth": 100,
         "aura": 96
       }
+    },
+    {
+      "id": "minecraft",
+      "rank": 4,
+      "title": "Minecraft",
+      "subtitle": "Un mundo bloque a bloque",
+      "work": "Mojang Studios",
+      "quote": "",
+      "whyFavorite": "La primera noche pide un refugio. Cien noches después, ese refugio puede ser una ciudad con sus propias líneas de tren.",
+      "imageUrl": "/artwork/minecraft.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Construcción",
+        "Supervivencia",
+        "Exploración"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "subnautica-2",
+      "rank": 5,
+      "title": "Subnautica 2",
+      "subtitle": "Bajo un océano alienígena",
+      "work": "Unknown Worlds",
+      "quote": "",
+      "whyFavorite": "Cada inmersión obliga a elegir entre volver con lo descubierto o seguir una luz que se pierde en las profundidades.",
+      "imageUrl": "/artwork/subnautica-2.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Océano",
+        "Supervivencia",
+        "Cooperativo"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "mobile-legends",
+      "rank": 6,
+      "title": "Mobile Legends: Bang Bang",
+      "subtitle": "Cinco contra cinco",
+      "work": "MOONTON Games",
+      "quote": "",
+      "whyFavorite": "Una rotación a tiempo cambia la pelea por un objetivo. Las mejores partidas se deciden leyendo el mapa en equipo.",
+      "imageUrl": "/artwork/mobile-legends.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "MOBA",
+        "Estrategia",
+        "Equipo"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "brawl-stars",
+      "rank": 7,
+      "title": "Brawl Stars",
+      "subtitle": "Partidas a toda velocidad",
+      "work": "Supercell",
+      "quote": "",
+      "whyFavorite": "El mismo mapa cambia por completo cuando eliges otro brawler. Una pared que te protegía puede convertirse en una trampa.",
+      "imageUrl": "/artwork/brawl-stars.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Acción",
+        "Arena",
+        "Multijugador"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "geometry-dash",
+      "rank": 8,
+      "title": "Geometry Dash",
+      "subtitle": "Saltos al compás",
+      "work": "RobTop Games",
+      "quote": "",
+      "whyFavorite": "Después de muchos intentos, el tramo que parecía imposible empieza a sentirse como tocar una canción de memoria.",
+      "imageUrl": "/artwork/geometry-dash.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Ritmo",
+        "Plataformas",
+        "Precisión"
+      ],
+      "personalityTraits": []
+    },
+    {
+      "id": "roblox",
+      "rank": 9,
+      "title": "Roblox",
+      "subtitle": "Mundos creados en comunidad",
+      "work": "Roblox Corporation",
+      "quote": "",
+      "whyFavorite": "Pasar de una carrera de obstáculos a un juego de misterio es tan sencillo como cambiar de sala. Cada experiencia lleva la firma de su comunidad.",
+      "imageUrl": "/artwork/roblox.webp",
+      "themeColor": "#ff723c",
+      "accentGradient": "from-orange-400 to-black",
+      "badges": [
+        "Creación",
+        "Social",
+        "Multijugador"
+      ],
+      "personalityTraits": []
     }
   ]
 }

@@ -1,13 +1,13 @@
 # Ilustraciones y portadas
 
 - goku-ultra-instinct — https://pbs.twimg.com/media/DXZ3iHGVAAAmvH0?format=jpg
-- gojo-satoru — https://haowallpaper.com/link/common/file/previewFileImg/15787726399836480
+- gojo-satoru — https://cdn.sweezy-wallpapers.com/wallpapers/1971ab3c-0151-403a-95a5-1852fda021a0/satoru-gojo-jujutsu-kaisen-blue-energy-desktop-wallpaper-5k-preview.webp
 - garou — https://statico.soapcentral.com/editor/2025/11/5690f-17633579816486.jpg
 - kakashi-hatake — https://wallpapers.com/images/featured/sad-kakashi-t1mfmgy5lwo0j4v6.jpg
 - sylphiette-greyrat — https://w.wallhaven.cc/full/we/wallhaven-wemxxp.jpg
 - william-james-moriarty — https://s1.zerochan.net/William.James.Moriarty.600.3488885.jpg
 - lelouch-vi-britannia — https://wakuwafu.files.wordpress.com/2014/10/code-geass-hd-images-3-hd-wallpapers.jpg
-- killua-zoldyck — https://getwallpapers.com/wallpaper/full/e/e/6/33577.jpg
+- killua-zoldyck — https://www.chromethemer.com/download/hd-wallpapers/killua-3840x2160.jpg
 - rick-sanchez — https://cdn.sweezy-wallpapers.com/wallpapers/0245bdc8-2977-4b92-a928-ab6708cd009c/rick-sanchez-stepping-through-interdimensional-portal-neon-desktop-wallpaper.jpg
 - x-to-be-hero-x — https://static.deltiasgaming.com/2025/04/X.jpg
 - spiderman-peter-parker — https://cdn.wallpapersafari.com/23/4/FS5QdO9.webp
@@ -19,3 +19,13 @@
 - goku-ultra-instinct (panorámica) — https://miro.medium.com/1%2AZhUvXJlR5PgeDCh678xnUQ.png
 - elden-ring (panorámica) — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg
 - interstellar (panorámica) — https://image.tmdb.org/t/p/original/xJHokMbljvjADYdit5fK5VQsXEG.jpg
+- minecraft — https://store-images.s-microsoft.com/image/apps.17382.13510798887677013.afcc99fc-bdcc-4b9c-8261-4b2cd93b8845.49beb011-7271-4f15-a78b-422c511871e4
+- subnautica-2 — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962700/library_600x900.jpg
+- mobile-legends — https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/49/04/8249047b-c54d-a417-7ff8-1d8f0a2da5d9/en-1-_U6388_U6743.jpg/1000x1000bb.jpg
+- brawl-stars — https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/0d/0d/080d0d13-94a0-edf2-8ed2-212cf722a74a/PH_BS_enUS_BattleRoyale_NewCharacters_2688_U200a_U00d7_U200a1242_iOS_69_SS04.jpg/1000x1000bb.jpg
+- geometry-dash — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322170/library_600x900.jpg
+- roblox — https://store-images.s-microsoft.com/image/apps.3683.68327322396008232.ddd32983-30da-4856-a0ef-70bb8840e88d.cb3ff148-2c1f-4b84-9eea-ff80eda50c2d
+- el-mentalista — https://static.tvmaze.com/uploads/images/original_untouched/0/1239.jpg
+- rick-y-morty — https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg
+- el-juego-del-calamar — https://static.tvmaze.com/uploads/images/original_untouched/576/1440521.jpg
+- el-muro-negro — https://occ-0-7321-8931.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABeSJQwxuSCyAnRsMChxM8FN7IbHZ4yIFmB6X-U4HG_-ldcU6OOc31Xn8SCJIv10Cd_XDAMyuhu98hFc_RSCSAMCxQjt1AplBOHNT.jpg?r=958

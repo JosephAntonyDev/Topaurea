@@ -483,7 +483,7 @@ export function CollectionDialogs({
               {item.isHonorary
                 ? "MENCIÓN ESPECIAL"
                 : `Nº ${String(item.rank).padStart(2, "0")}`}{" "}
-              · {item.tier || "A"} TIER
+              {item.tier && `· ${item.tier} TIER`}
             </span>
           </div>
           <div className="dialog-body">
@@ -526,7 +526,7 @@ export function CollectionDialogs({
               </p>
             </div>
             <div className="detail-traits">
-              {item.personalityTraits.map((trait) => (
+              {(item.personalityTraits.length ? item.personalityTraits : item.badges).map((trait) => (
                 <span key={trait}>{trait}</span>
               ))}
             </div>

@@ -23,6 +23,7 @@ export function Artwork({
   const local =
     item.imageUrl.startsWith("/artwork/") && item.imageUrl.endsWith(".webp");
   const base = item.imageUrl.slice(0, -5);
+  const smallCover = /\/(brawl-stars|geometry-dash|mobile-legends|subnautica-2)$/.test(base);
   const banner =
     wide &&
     local &&
@@ -32,7 +33,9 @@ export function Artwork({
   const srcSet = banner
     ? base + "-wide-800.webp 800w, " + base + "-wide-1600.webp 1600w"
     : local && !priority
-      ? base + "-320.webp 320w, " + base + "-640.webp 640w"
+      ? smallCover
+        ? base + "-640.webp"
+        : [320, 480, 640].map(w => `${base}-${w}.webp ${w}w`).join(", ")
       : undefined;
   if (failed || !item.imageUrl)
     return (
@@ -49,11 +52,11 @@ export function Artwork({
       sizes={
         wide
           ? "(max-width: 700px) 100vw, 78vw"
-          : "(max-width: 600px) 46vw, (max-width: 950px) 30vw, 21vw"
+          : "(max-width: 600px) 44vw, (max-width: 950px) 30vw, 21vw"
       }
       alt={item.title}
       loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
+      fetchPriority={priority ? "high" : "low"}
       onError={() => setFailed(true)}
     />
   );
