@@ -544,6 +544,7 @@ nav button:last-child {
   margin: 0 6px;
 }
 .story h2 {
+  text-wrap: balance;
   font: 400 clamp(88px, 8.8vw, 160px)/0.93 var(--serif);
   letter-spacing: -0.015em;
   margin: 24px 0 12px;
@@ -551,6 +552,11 @@ nav button:last-child {
 }
 .story .long {
   font-size: clamp(57px, 6vw, 100px);
+}
+@media (min-width: 951px) {
+  .story .long[data-item="red-dead-redemption-2"] {
+    font-size: clamp(50px, 5.5vw, 100px);
+  }
 }
 .story p {
   max-width: 465px;
@@ -772,6 +778,7 @@ nav button:last-child {
   margin: 15px 0 5px;
 }
 .tile h2 button {
+  text-wrap: balance;
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -1425,4 +1432,12 @@ nav button:not(:last-child) svg, .new-label { display: none; }
   .sort svg { display: none; }
   .options .icon-button { width: 41px; }
   .arrows span { display: none; }
+}
+
+.scene img[data-banner="blade-runner-2049"] { object-position: 52% top; }
+.scene img[data-banner="red-dead-redemption-2"] { object-position: 72% top; }
+.scene img[data-banner="nier-automata"] { object-position: 62% 20%; }
+@media (max-width: 700px) {
+  .scene img[data-banner="red-dead-redemption-2"] { object-position: 80% top; }
+  .scene img[data-banner="nier-automata"] { object-position: 72% top; }
 }

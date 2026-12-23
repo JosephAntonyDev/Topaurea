@@ -11,21 +11,24 @@
 - rick-sanchez — https://cdn.sweezy-wallpapers.com/wallpapers/0245bdc8-2977-4b92-a928-ab6708cd009c/rick-sanchez-stepping-through-interdimensional-portal-neon-desktop-wallpaper.jpg
 - x-to-be-hero-x — https://static.deltiasgaming.com/2025/04/X.jpg
 - spiderman-peter-parker — https://cdn.wallpapersafari.com/23/4/FS5QdO9.webp
-- elden-ring — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg
-- red-dead-redemption-2 — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900.jpg
-- nier-automata — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/library_600x900.jpg
 - interstellar — https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg
-- blade-runner-2049 — https://image.tmdb.org/t/p/w780/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
 - goku-ultra-instinct (panorámica) — https://miro.medium.com/1%2AZhUvXJlR5PgeDCh678xnUQ.png
 - elden-ring (panorámica) — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg
 - interstellar (panorámica) — https://image.tmdb.org/t/p/original/xJHokMbljvjADYdit5fK5VQsXEG.jpg
-- minecraft — https://store-images.s-microsoft.com/image/apps.17382.13510798887677013.afcc99fc-bdcc-4b9c-8261-4b2cd93b8845.49beb011-7271-4f15-a78b-422c511871e4
-- subnautica-2 — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962700/library_600x900.jpg
-- mobile-legends — https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/49/04/8249047b-c54d-a417-7ff8-1d8f0a2da5d9/en-1-_U6388_U6743.jpg/1000x1000bb.jpg
-- brawl-stars — https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/0d/0d/080d0d13-94a0-edf2-8ed2-212cf722a74a/PH_BS_enUS_BattleRoyale_NewCharacters_2688_U200a_U00d7_U200a1242_iOS_69_SS04.jpg/1000x1000bb.jpg
-- geometry-dash — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322170/library_600x900.jpg
-- roblox — https://store-images.s-microsoft.com/image/apps.3683.68327322396008232.ddd32983-30da-4856-a0ef-70bb8840e88d.cb3ff148-2c1f-4b84-9eea-ff80eda50c2d
 - el-mentalista — https://static.tvmaze.com/uploads/images/original_untouched/0/1239.jpg
 - rick-y-morty — https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg
 - el-juego-del-calamar — https://static.tvmaze.com/uploads/images/original_untouched/576/1440521.jpg
 - el-muro-negro — https://occ-0-7321-8931.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABeSJQwxuSCyAnRsMChxM8FN7IbHZ4yIFmB6X-U4HG_-ldcU6OOc31Xn8SCJIv10Cd_XDAMyuhu98hFc_RSCSAMCxQjt1AplBOHNT.jpg?r=958
+- elden-ring — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg
+- red-dead-redemption-2 — https://wallpapers.com/images/high/red-dead-redemption-arthur-morgan-art-eay003hikwfwmx2s.jpg
+- minecraft — https://wallpapers.com/images/featured/minecraft-s2kxfahyg30sob8q.jpg
+- subnautica-2 — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962700/library_hero.jpg
+- mobile-legends — https://wallpapers.com/images/featured/mobile-legends-v0u46grjbqc6h9ga.jpg
+- brawl-stars — https://wallpapers.com/images/high/leon-brawl-stars-on-blue-background-oezshaq05e4kzk4g.jpg
+- geometry-dash — https://wallpapers.com/images/high/geometry-dash-drklszmp0lt6bz4x.jpg
+- roblox — https://wallpapers.com/images/featured/roblox-o4i00kawfzewr0z9.jpg
+- blade-runner-2049 — https://image.tmdb.org/t/p/original/mVr0UiqyltcfqxbAUcLl9zWL8ah.jpg
+- red-dead-redemption-2 (panorámica) — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/library_hero.jpg
+- nier-automata (panorámica) — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/library_hero.jpg
+- blade-runner-2049 (panorámica) — https://image.tmdb.org/t/p/original/mVr0UiqyltcfqxbAUcLl9zWL8ah.jpg
+- nier-automata — https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/library_hero.jpg

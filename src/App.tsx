@@ -362,7 +362,7 @@ export function App() {
                   <i />
                   {hero.work}
                 </div>
-                <h2 key={hero.id} className={hero.title.length > 12 ? "long" : ""}>
+                <h2 key={hero.id} data-item={hero.id} className={hero.title.length > 12 ? "long" : ""}>
                   {hero.title}
                 </h2>
                 <p key={"quote-" + hero.id}>
