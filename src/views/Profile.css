@@ -133,3 +133,58 @@ body:has(.profile-editor[open]) { overflow: hidden; }
   .head .brand-mark { width: 23px; }
   .head .actions > :is(.icon-button,.share,.profile-link) { width: 39px; height: 39px; margin: 0; }
 }
+.profile-tools {
+  position: absolute; top: 106px; right: 0;
+  display: flex; gap: 10px;
+}
+.profile-tools .edit-profile { position: static; }
+.settings-trigger, .friend-response button {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid #ffffff38; border-radius: 12px; background: var(--paper);
+}
+.settings-trigger:hover, .friend-response button:hover { color: var(--orange); border-color: currentColor; }
+.profile-info h1 { padding-right: 210px; }
+.settings-panel .editor-head h2 { font-size: clamp(30px,8vw,44px); margin: 0; padding: 0; }
+.demo-note { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.settings-panel fieldset { margin: 24px 0 14px; }
+.settings-panel legend, .friends h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.audience, .preference, .friends li, .friend-response {
+  display: flex; align-items: center; gap: 14px; font-weight: 650; font-size: 15px;
+}
+.audience, .preference { cursor: pointer; }
+.audience {
+  margin: 7px 0; padding: 13px 15px; border: 1px solid #34353e; border-radius: 14px;
+}
+.audience:has(:checked) { background: #ff723c0e; border-color: var(--orange); }
+.audience:has(:checked) svg, .friends h2 span { color: var(--orange); }
+.audience small, .friends small { display: block; font-weight: 400; color: #b9bcc9; font-size: 13px; margin-top: 3px; }
+.settings-panel input { margin-left: auto; flex-shrink: 0; cursor: pointer; accent-color: var(--orange); width: 18px; height: 18px; }
+.preference { padding: 15px 0; border-top: 1px solid var(--line); }
+.preference input { appearance: none; width: 44px; height: 26px; border-radius: 20px; background: #484955; padding: 4px; }
+.preference input:checked { background: var(--orange); }
+.preference input::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 50%; background: white; transition: transform .2s; }
+.preference input:checked::before { transform: translateX(18px); }
+.settings-panel .button { width: 100%; margin-top: 16px; }
+.friends section { margin-top: 24px; }
+.friends h2 span { margin-left: 6px; }
+.friends ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.friends li { padding: 18px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
+.friends img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: center 30%; }
+.friend-response { margin-left: auto; gap: 6px; }
+.friend-response button:first-child { color: #17120f; background: var(--orange); border-color: transparent; }
+@media(max-width:1120px) { .friends ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) {
+  .profile-tools { top: 68px; gap: 6px; }
+  .profile-info h1 { padding: 0; }
+  .profile-switch { gap: 15px; }
+  .friends ul { grid-template-columns: 1fr; }
+  .friends li { padding: 12px; gap: 9px; }
+  .settings-panel.editorial-dialog { height: 95dvh; max-height: 95dvh; }
+}
+@media(max-width:380px) {
+  .profile-switch { font-size: 12px; gap: 10px; }
+  .profile-tools .edit-profile { padding: 0 9px; gap: 5px; }
+  .friends img { width: 40px; height: 40px; }
+  .friends li { font-size: 14px; }
+  .friends small { font-size: 12px; }
+}

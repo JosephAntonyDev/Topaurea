@@ -4,6 +4,7 @@ import type { Category } from "../domain/models/Category";
 import type { TopItem } from "../domain/models/TopItem";
 import { Artwork } from "./components/editorial/Identity";
 import "./Profile.css";
+import { ProfileSettings, Friends } from "./ProfileSocial";
 
 import { profileKey, type Identity } from "../data/profile";
 
@@ -25,7 +26,7 @@ export function Profile({ profile, onSave, categories, favorites, select, open, 
   const editor = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState(profile);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [tab, setTab] = useState("collections");
   const characters = categories.find(c => c.id === "characters")?.items ?? [];
   const total = categories.reduce((sum, category) => sum + category.items.length, 0);
 
@@ -34,6 +35,7 @@ export function Profile({ profile, onSave, categories, favorites, select, open, 
       <div className="profile-banner" aria-hidden="true" />
       <section className="wrap profile-info" aria-label="Mi perfil">
         <div className="profile-picture"><Avatar profile={profile} /></div>
+        <div className="profile-tools">
         <button className="edit-profile" onClick={() => {
           setDraft(profile);
           setError("");
@@ -41,6 +43,8 @@ export function Profile({ profile, onSave, categories, favorites, select, open, 
         }}>
           <Pencil size={16} /> Editar perfil
         </button>
+        <ProfileSettings />
+        </div>
         <h1>{profile.name}</h1>
         {profile.bio && <p>{profile.bio}</p>}
         <dl>
@@ -53,11 +57,12 @@ export function Profile({ profile, onSave, categories, favorites, select, open, 
       </section>
       <section className="wrap profile-library" aria-label="Biblioteca personal">
         <div className="profile-switch">
-          <button aria-pressed={!saved} onClick={() => setSaved(false)}>Mis colecciones</button>
-          <button aria-pressed={saved} onClick={() => setSaved(true)}>Favoritos</button>
-          {!saved && <button onClick={create} aria-label="Nueva colección"><Plus size={18} /><span>Nueva colección</span></button>}
+          <button aria-pressed={tab === "collections"} onClick={() => setTab("collections")}>Mis colecciones</button>
+          <button aria-pressed={tab === "favorites"} onClick={() => setTab("favorites")}>Favoritos</button>
+          <button aria-pressed={tab === "friends"} onClick={() => setTab("friends")}>Amigos</button>
+          {tab === "collections" && <button onClick={create} aria-label="Nueva colección"><Plus size={18} /><span>Nueva colección</span></button>}
         </div>
-        {!saved ? (
+        {tab === "friends" ? <Friends /> : tab === "collections" ? (
           <div className="profile-shelves">
             {categories.map(c => (
               <button key={c.id} onClick={() => select(c.id)}>
@@ -86,7 +91,7 @@ export function Profile({ profile, onSave, categories, favorites, select, open, 
             <Bookmark size={32} />
             <h2>Aún no has guardado favoritos</h2>
             <p>Usa el marcador de cualquier ficha para verla aquí.</p>
-            <button className="button button-dark" onClick={() => setSaved(false)}>Ver mis colecciones</button>
+            <button className="button button-dark" onClick={() => setTab("collections")}>Ver mis colecciones</button>
           </div>
         )}
       </section>
