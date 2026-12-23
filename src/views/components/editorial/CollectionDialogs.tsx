@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   ArrowUpRight,
   Bookmark,
@@ -14,6 +15,7 @@ import {
 import type { Category } from "../../../domain/models/Category";
 import type { TopItem } from "../../../domain/models/TopItem";
 import type { useItemDetailViewModel } from "../../../viewmodels/useItemDetailViewModel";
+import { useSheetSwipe } from "./useSheetSwipe";
 import { Artwork, BrandMark } from "./Identity";
 import {
   SVG_ICON_DARK,
@@ -385,17 +387,22 @@ export function CollectionDialogs({
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const item = detail.selectedItem;
-  const gesture = useRef<{ x: number; y: number; time: number } | null>(null);
   // The featured item may be outside the current filter, or just removed from favorites.
   const index = item ? items.findIndex(entry => entry.id === item.id) : -1;
   const sequence = item && index < 0 ? [item, ...items] : items;
   const position = Math.max(0, index);
   const canBrowse = !!item && sequence.length > 1;
+  const preview = useSheetSwipe(
+    ref, item,
+    canBrowse ? sequence[(position + sequence.length - 1) % sequence.length] : null,
+    canBrowse ? sequence[(position + 1) % sequence.length] : null,
+    detail.openDetail, detail.closeDetail,
+  );
   const move = (step: number) => {
     const modal = ref.current;
-    if (!modal || !canBrowse || modal.classList.contains("closing")) return;
+    if (!modal || modal.dataset.drag || !canBrowse || modal.classList.contains("closing")) return;
     const next = (position + step + sequence.length) % sequence.length;
-    detail.openDetail(sequence[next]);
+    flushSync(() => detail.openDetail(sequence[next]));
     modal.scrollTop = 0;
     const panel = modal.querySelector(".detail-layout");
     if (panel && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -467,31 +474,13 @@ export function CollectionDialogs({
     <dialog
       ref={ref}
       className={`editorial-dialog ${item ? "detail-dialog" : ""}`}
+      data-dialog={dialog ?? undefined}
       aria-labelledby="active-dialog-title"
       onKeyDown={event => {
         if (!canBrowse || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
         if (!event.repeat) move(event.key === "ArrowLeft" ? -1 : 1);
-      }}
-      onTouchStart={event => {
-        const touch = event.touches[0];
-        gesture.current = canBrowse && event.touches.length === 1
-          ? { x: touch.clientX, y: touch.clientY, time: event.timeStamp }
-          : null;
-      }}
-      onTouchCancel={() => { gesture.current = null; }}
-      onTouchEnd={event => {
-        const start = gesture.current;
-        gesture.current = null;
-        if (!start || event.touches.length) return;
-        const touch = event.changedTouches[0];
-        const dx = touch.clientX - start.x;
-        const dy = touch.clientY - start.y;
-        const threshold = event.timeStamp - start.time < 260 ? 30 : 56;
-        if (Math.abs(dx) >= Math.max(threshold, Math.abs(dy) * 1.5)) {
-          move(dx < 0 ? 1 : -1);
-        }
       }}
       onCancel={(event) => {
         event.preventDefault();
@@ -528,7 +517,8 @@ export function CollectionDialogs({
         <X size={18} />
       </button>
       {item ? (
-        <div className="detail-layout">
+        (preview ? [item, preview] : [item]).map((item, i) => (
+        <div className="detail-layout" key={item.id} inert={i !== 0}>
           <header className="detail-cover">
             <div className="detail-art" data-item={item.id}>
               <Artwork key={item.id} item={item} priority wide />
@@ -635,6 +625,7 @@ export function CollectionDialogs({
             )}
           </div>
         </div>
+        ))
       ) : dialog === "create" ? (
         <CreateCollection key="create" onAdd={onAddCategory} onClose={close} />
       ) : dialog === "share" ? (
