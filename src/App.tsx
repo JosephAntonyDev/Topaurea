@@ -542,11 +542,13 @@ export function App() {
                   <span className="place">
                     {item.isHonorary ? "★" : pad(item.rank)}
                   </span>
-                  <h2>
-                    <button onClick={() => detail.openDetail(item)}>
-                      {item.title}
-                    </button>
-                  </h2>
+                  <h2>{item.title}</h2>
+                  <button
+                    className="open-tile"
+                    aria-label={"Ver ficha de " + item.title}
+                    aria-haspopup="dialog"
+                    onClick={() => detail.openDetail(item)}
+                  />
                   <p>{item.work}</p>
                   {save(item)}
                 </article>

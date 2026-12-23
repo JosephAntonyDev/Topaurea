@@ -408,7 +408,10 @@ export function CollectionDialogs({
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    if (open && !element.open) element.showModal();
+    if (open && !element.open) {
+      element.showModal();
+      element.scrollTop = 0;
+    }
     if (!open && element.open) element.close();
     if (!open) return;
     const previous = document.body.style.overflow;
@@ -477,101 +480,109 @@ export function CollectionDialogs({
       </button>
       {item ? (
         <div className="detail-layout">
-          <div className="detail-art">
-            <Artwork key={item.id} item={item} priority />
-            <span className="detail-rank">
-              {item.isHonorary
-                ? "MENCIÓN ESPECIAL"
-                : `Nº ${String(item.rank).padStart(2, "0")}`}{" "}
-              {item.tier && `· ${item.tier} TIER`}
-            </span>
-          </div>
-          <div className="dialog-body">
-            <span className="eyebrow">{item.work}</span>
-            <h2>{item.title}</h2>
-            <p className="detail-subtitle">{item.subtitle}</p>
-            {item.quote && (
-              <>
-                <blockquote className="detail-quote">“{item.quote}”</blockquote>
-                <p className="quote-context">{item.quoteContext}</p>
+          <header className="detail-cover">
+            <div className="detail-art" data-item={item.id}>
+              <Artwork key={item.id} item={item} priority wide />
+            </div>
+            <div className="detail-heading">
+              <div className="detail-rank">
+                <span>{item.isHonorary ? "Mención especial" : "Nº " + String(item.rank).padStart(2, "0")}</span>
+                {item.tier && <span>Tier {item.tier}</span>}
+              </div>
+              <span className="eyebrow">{item.work}</span>
+              <h2>{item.title}</h2>
+              <p className="detail-subtitle">{item.subtitle}</p>
+              <div className="detail-actions">
                 <button
-                  className="text-action"
-                  onClick={async () => {
-                    const success = await detail.copyQuote(
-                      item.quote,
-                      item.title,
-                      item.work,
-                    );
-                    onToast(
-                      success ? "Cita copiada" : "No se pudo copiar la cita",
-                    );
-                  }}
+                  className={`button ${detail.isFavorite(item.id) ? "button-yellow" : "button-dark"}`}
+                  onClick={() => onFavorite(item.id)}
+                  aria-pressed={detail.isFavorite(item.id)}
                 >
-                  {detail.copiedQuote ? (
-                    <Check size={13} />
-                  ) : (
-                    <Copy size={13} />
-                  )}
-                  {detail.copiedQuote
-                    ? "Cita copiada"
-                    : "Guardar estas palabras"}
+                  <Bookmark
+                    size={15}
+                    fill={detail.isFavorite(item.id) ? "currentColor" : "none"}
+                  />
+                  {detail.isFavorite(item.id)
+                    ? "En mis favoritos"
+                    : "Guardar en favoritos"}
                 </button>
-              </>
-            )}
-            <div className="detail-reason">
-              <h3>Por qué está en mi colección</h3>
-              <p>
-                {item.whyFavorite ||
-                  "Algunas cosas no necesitan explicación. Simplemente conectan contigo."}
-              </p>
+              </div>
             </div>
-            <div className="detail-traits">
-              {(item.personalityTraits.length ? item.personalityTraits : item.badges).map((trait) => (
-                <span key={trait}>{trait}</span>
-              ))}
-            </div>
-            {item.stats && (
-              <div className="detail-stats">
-                {(["impact", "depth", "aura"] as const).map((stat, index) => (
-                  <div key={stat}>
-                    <small>{["Impacto", "Profundidad", "Aura"][index]}</small>
-                    <strong>{item.stats![stat]}</strong>
-                    <div className="stat-track">
-                      <span style={{ width: `${item.stats![stat]}%` }} />
-                    </div>
-                  </div>
+          </header>
+          <div className="dialog-body">
+            <div>
+              <div className="detail-reason">
+                <h3>Por qué está en mi colección</h3>
+                <p>
+                  {item.whyFavorite ||
+                    "Algunas cosas no necesitan explicación. Simplemente conectan contigo."}
+                </p>
+              </div>
+              <div className="detail-traits">
+                {(item.personalityTraits.length ? item.personalityTraits : item.badges).map((trait) => (
+                  <span key={trait}>{trait}</span>
                 ))}
               </div>
-            )}
-            <div className="detail-actions">
-              <button
-                className={`button ${detail.isFavorite(item.id) ? "button-yellow" : "button-dark"}`}
-                onClick={() => onFavorite(item.id)}
-                aria-pressed={detail.isFavorite(item.id)}
-              >
-                <Bookmark
-                  size={15}
-                  fill={detail.isFavorite(item.id) ? "currentColor" : "none"}
-                />
-                {detail.isFavorite(item.id)
-                  ? "En mis favoritos"
-                  : "Guardar en favoritos"}
-              </button>
+              {item.vibeSong && (
+                <a
+                  className="music-link"
+                  href={`https://open.spotify.com/search/${encodeURIComponent(`${item.vibeSong.title} ${item.vibeSong.artist}`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Music2 size={18} />
+                  <span>
+                    {item.vibeSong.title}
+                    <small>{item.vibeSong.artist} · Buscar en Spotify</small>
+                  </span>
+                  <ArrowUpRight size={15} />
+                </a>
+              )}
             </div>
-            {item.vibeSong && (
-              <a
-                className="music-link"
-                href={`https://open.spotify.com/search/${encodeURIComponent(`${item.vibeSong.title} ${item.vibeSong.artist}`)}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Music2 size={18} />
-                <span>
-                  {item.vibeSong.title}
-                  <small>{item.vibeSong.artist} · Buscar en Spotify</small>
-                </span>
-                <ArrowUpRight size={15} />
-              </a>
+            {(item.quote || item.stats) && (
+              <div className="detail-extra">
+                {item.quote && (
+                  <>
+                    <blockquote className="detail-quote">“{item.quote}”</blockquote>
+                    <p className="quote-context">{item.quoteContext}</p>
+                    <button
+                      className="text-action"
+                      onClick={async () => {
+                        const success = await detail.copyQuote(
+                          item.quote,
+                          item.title,
+                          item.work,
+                        );
+                        onToast(
+                          success ? "Cita copiada" : "No se pudo copiar la cita",
+                        );
+                      }}
+                    >
+                      {detail.copiedQuote ? (
+                        <Check size={13} />
+                      ) : (
+                        <Copy size={13} />
+                      )}
+                      {detail.copiedQuote
+                        ? "Cita copiada"
+                        : "Copiar cita"}
+                    </button>
+                  </>
+                )}
+                {item.stats && (
+                  <div className="detail-stats">
+                    {(["impact", "depth", "aura"] as const).map((stat, index) => (
+                      <div key={stat}>
+                        <small>{["Impacto", "Profundidad", "Aura"][index]}</small>
+                        <strong>{item.stats![stat]}</strong>
+                        <div className="stat-track">
+                          <span style={{ width: `${item.stats![stat]}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
           </div>
         </div>

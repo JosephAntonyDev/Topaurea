@@ -46,50 +46,6 @@
   color: #7b826f;
   margin-bottom: 24px;
 }
-.detail-dialog {
-  width: min(850px, calc(100% - 32px));
-}
-.detail-layout {
-  display: grid;
-  grid-template-columns: 36% 64%;
-}
-.detail-art {
-  overflow: hidden;
-  background: #dce0ce;
-  min-height: 100%;
-  position: relative;
-}
-.detail-art .artwork-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  inset: 0;
-}
-.detail-art .artwork-cutout {
-  object-fit: contain;
-  padding: 20px;
-}
-.detail-rank {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  font-size: 12px;
-  padding: 6px 9px;
-  background: #f4f5e7dd;
-  border-radius: 3px;
-}
-.detail-layout .dialog-body {
-  padding: 40px 34px 30px;
-}
-.detail-layout h2 {
-  margin-top: 14px;
-}
-.detail-subtitle {
-  font-size: 12px;
-  color: #7b816c;
-  margin-bottom: 25px;
-}
 .detail-quote {
   font-family: var(--serif);
   font-style: italic;
@@ -777,22 +733,14 @@ nav button:last-child {
   line-height: 1.28;
   margin: 15px 0 5px;
 }
-.tile h2 button {
-  text-wrap: balance;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-.tile h2 button:after {
-  content: "";
+.tile h2 { text-wrap: balance; overflow-wrap: anywhere; }
+.open-tile {
   position: absolute;
   inset: 0;
   z-index: 1;
+  border-radius: 14px;
 }
-.tile h2 button:focus-visible:after {
-  outline: 2px solid var(--orange);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
+.open-tile:active { transform: none; }
 .tile p {
   color: var(--muted);
   font-size: 14px;
@@ -926,14 +874,6 @@ footer .brand {
   background: #17191ff2;
   border-color: #ffffff33;
 }
-.detail-art { background: #111219; }
-.detail-art .artwork-image {
-  object-position: 50% center;
-}
-.detail-rank {
-  background: #101115c9;
-  color: white;
-}
 .editorial-dialog
   :is(
     .dialog-intro,
@@ -1063,16 +1003,6 @@ footer .brand {
     height: 46px;
     gap: 24px;
     max-width: 100%;
-  }
-  .detail-layout {
-    grid-template-columns: 1fr;
-  }
-  .detail-art {
-    height: 265px;
-    min-height: 0;
-  }
-  .detail-art .artwork-image {
-    object-position: center 32%;
   }
   .dialog-body,
   .detail-layout .dialog-body {
@@ -1250,9 +1180,7 @@ footer .brand {
 .poster {
   width: 100%;
 }
-.tile h2 button {
-  max-width: 100%;
-}
+
 .tile .save {
   width: 40px;
   height: 40px;
@@ -1425,7 +1353,7 @@ nav button:not(:last-child) svg, .new-label { display: none; }
     border-radius: 24px 24px 0 0;
   }
   .detail-layout .dialog-body, .dialog-body { padding: 22px 5%; }
-  .detail-art { height: clamp(200px,33dvh,330px); }
+
   .dialog-close { width: 44px; height: 44px; }
 }
 @media (max-width: 355px) {
@@ -1434,10 +1362,150 @@ nav button:not(:last-child) svg, .new-label { display: none; }
   .arrows span { display: none; }
 }
 
-.scene img[data-banner="blade-runner-2049"] { object-position: 52% top; }
-.scene img[data-banner="red-dead-redemption-2"] { object-position: 72% top; }
-.scene img[data-banner="nier-automata"] { object-position: 62% 20%; }
+:is(.scene, .detail-art) img[data-banner="blade-runner-2049"] { object-position: 52% top; }
+:is(.scene, .detail-art) img[data-banner="red-dead-redemption-2"] { object-position: 72% top; }
+:is(.scene, .detail-art) img[data-banner="nier-automata"] { object-position: 62% 20%; }
 @media (max-width: 700px) {
-  .scene img[data-banner="red-dead-redemption-2"] { object-position: 80% top; }
-  .scene img[data-banner="nier-automata"] { object-position: 72% top; }
+  :is(.scene, .detail-art) img[data-banner="red-dead-redemption-2"] { object-position: 80% top; }
+  :is(.scene, .detail-art) img[data-banner="nier-automata"] { object-position: 72% top; }
+}
+
+/* Keep short collections anchored above the footer and clear of the mobile dock. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--dock, 0px));
+}
+#root > main { flex: 1; display: flex; flex-direction: column; }
+.catalog { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.catalog .empty { flex: 1; }
+footer.wrap { padding-block: 24px; }
+footer button { min-height: 44px; }
+footer button:hover { color: white; }
+
+.detail-dialog {
+  --gutter: clamp(24px, 4vw, 42px);
+  --surface: #111218;
+  width: min(940px, 95vw);
+  max-height: 92dvh;
+  background: var(--surface);
+  border-radius: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: #484950 transparent;
+}
+.detail-dialog .dialog-close {
+  width: 44px;
+  height: 44px;
+  margin: 16px 16px -60px 0;
+  top: 16px;
+  background: #090a10cb;
+}
+.detail-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(330px, 39vw, 390px);
+  padding: 38px var(--gutter) 26px;
+}
+.detail-art, .detail-art::after {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.detail-art img {
+  width: 86%;
+  height: 100%;
+  margin-left: auto;
+  object-fit: cover;
+  object-position: center 45%;
+}
+.detail-art img:not([data-banner]) { width: 58%; object-position: 50% 32%; }
+.detail-art[data-item="el-mentalista"] img { width: 78%; object-position: 50% 45%; }
+.detail-art::after {
+  content: "";
+  z-index: 0;
+  background: linear-gradient(0deg,var(--surface),transparent 32%),
+    linear-gradient(90deg,var(--surface) 15%,#111218e8 35%,transparent 73%);
+}
+.detail-heading { width: 52%; overflow-wrap: anywhere; }
+.detail-rank { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.detail-rank span {
+  font: 400 22px/1 var(--serif);
+  color: var(--orange);
+}
+.detail-rank span + span {
+  border-left: 1px solid #ffffff42;
+  padding-left: 12px;
+  font: 700 13px/1.2 DM;
+  color: white;
+}
+.detail-heading .eyebrow { color: #e1e2ea; font-weight: 600; }
+.detail-heading h2 {
+  font: 400 clamp(46px, 6vw, 74px)/.98 var(--serif);
+  margin: 8px 0;
+  text-wrap: balance;
+  letter-spacing: -.015em;
+}
+.detail-heading .detail-subtitle { color: #e0e0e6; text-wrap: pretty; }
+.detail-actions .button { gap: 10px; border-radius: 13px; }
+.detail-actions [aria-pressed="true"] { color: #ffa17c; background: #30211e; }
+.detail-layout .dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  padding: 26px var(--gutter) 34px;
+  gap: 28px;
+  overflow-wrap: anywhere;
+}
+.detail-reason { padding: 0; }
+.detail-reason h3 { font-weight: 750; letter-spacing: .09em; }
+.detail-dialog .detail-reason p { line-height: 1.65; font-size: 15px; }
+.detail-traits { margin-top: 16px; }
+.detail-traits span { padding: 6px 12px; border-radius: 20px; }
+.detail-dialog .music-link {
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  color: white;
+  background: #ffffff05;
+}
+.music-link svg:first-child { color: var(--orange); }
+.detail-dialog .music-link small { font-size: 12px; font-weight: 400; }
+.detail-quote { margin: 0 0 12px; font-size: 17px; text-wrap: pretty; }
+.detail-dialog .quote-context { font-size: 13px; margin-bottom: 2px; }
+.detail-extra .text-action { min-height: 44px; }
+.detail-stats { gap: 12px; padding: 16px 0 0; }
+.detail-dialog .detail-stats small { font-size: 11px; letter-spacing: .04em; }
+.stat-track, .stat-track span { height: 4px; border-radius: 3px; }
+@media (min-width: 701px) {
+  .detail-art img { mask-image: linear-gradient(90deg, transparent, black 26%); }
+  .detail-layout .dialog-body:has(.detail-extra) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .detail-extra { border-left: 1px solid var(--line); padding-left: 26px; }
+}
+@media (max-width: 700px) {
+  footer.wrap { justify-content: center; gap: 0 16px; padding: 22px 0 12px; }
+  footer .brand { justify-content: center; margin: 0 0 8px; }
+  footer button { font-size: 12px; }
+  .detail-dialog { --gutter: 5vw; width: 100%; border-radius: 22px 22px 0 0; max-height: 95dvh; }
+  .detail-cover { padding-top: clamp(174px, 49vw, 300px); padding-bottom: 0; }
+  .detail-art { height: clamp(280px, 78vw, 440px); }
+  .detail-art[data-item] img { width: 100%; }
+  .detail-art::after {
+    background: linear-gradient(0deg,var(--surface) 1%,#111218ce 28%,transparent 64%);
+  }
+  .detail-heading { width: 100%; }
+  .detail-heading .eyebrow { text-shadow: 0 1px 6px #000; }
+  .detail-heading h2 { font-size: clamp(42px,11vw,64px); }
+  .detail-rank {
+    position: absolute;
+    top: 20px;
+    left: var(--gutter);
+    background: #090a10cb;
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+  .detail-actions .button { width: 100%; }
+  .detail-extra { border-top: 1px solid var(--line); padding-top: 22px; }
+  .detail-dialog .detail-stats small { font-size: 10px; }
 }
