@@ -1,0 +1,135 @@
+.profile-link, .profile-return, .edit-profile, .profile-switch, .profile-switch button, .editor-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.profile-link {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  margin-left: 12px;
+  border-radius: 50%;
+}
+.portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+}
+.profile-link:hover, .profile-link[aria-current], .portrait-options button[aria-pressed=true] {
+  box-shadow: 0 0 0 2px var(--orange);
+}
+.profile-return, .edit-profile {
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 44px;
+}
+.profile-return { margin-right: 10px; }
+.profile-banner {
+  height: clamp(190px, 19vw, 320px);
+  background: linear-gradient(0deg,var(--bg), transparent 55%),
+    url("/artwork/elden-ring-wide-1600.webp") center 43% / cover;
+}
+.profile .wrap { margin-block: 0; }
+.profile .profile-info { margin-top: -78px; position: relative; }
+.profile-picture {
+  width: 144px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--bg);
+  box-shadow: 0 0 0 2px var(--orange);
+}
+.edit-profile {
+  position: absolute;
+  top: 106px;
+  right: 0;
+  border: 1px solid #ffffff38;
+  border-radius: 12px;
+  padding: 0 17px;
+  background: var(--paper);
+}
+.edit-profile:hover { background: #292b35; }
+.profile-info h1 {
+  font: 400 clamp(52px, 5vw, 78px)/1 var(--serif);
+  margin-top: 22px;
+  overflow-wrap: anywhere;
+  padding-right: 160px;
+}
+.profile-info p { margin-top: 10px; max-width: 60ch; overflow-wrap: anywhere; color: #cbccd3; }
+.profile-info dl { display: flex; margin: 20px 0 26px; gap: 24px; }
+.profile-info dl div { display: flex; align-items: baseline; gap: 8px; }
+.profile-info dl div + div { border-left: 1px solid var(--line); padding-left: 24px; }
+.profile-info dt { color: var(--muted); font-size: 14px; }
+.profile-info dd { order: -1; font-size: 19px; font-weight: 750; }
+.profile-library { padding-bottom: 50px; }
+.profile-switch { border-bottom: 1px solid var(--line); gap: 30px; margin-bottom: 24px; }
+.profile-switch button { height: 54px; color: var(--muted); font-weight: 650; position: relative; }
+.profile-switch button[aria-pressed=true], .profile-switch button:hover { color: white; }
+.profile-switch button[aria-pressed=true]::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--orange);
+}
+.profile-switch button[aria-label] { margin-left: auto; color: #ff9166; font-size: 14px; }
+.profile-shelves {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+  animation: rise .35s var(--ease-out);
+}
+.profile-shelves button {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  position: relative; isolation: isolate; text-align: left;
+  overflow: hidden; background: var(--paper); border-radius: 18px;
+  aspect-ratio: 1.95; padding: clamp(16px,1.8vw,28px);
+}
+.profile-shelves img, .profile-shelves button::before {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  transition: transform .6s var(--ease-out);
+}
+.profile-shelves button::before {
+  content: ""; z-index: -1; border-radius: inherit;
+  background: linear-gradient(0deg,#05060af2,transparent 89%),linear-gradient(90deg,#05060a77,transparent);
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+}
+.profile-shelves strong { font: 400 clamp(28px,2.8vw,46px)/1 var(--serif); overflow-wrap: anywhere; }
+.profile-shelves small { display: block; margin-top: 5px; color: #dddfe7; }
+.profile-shelves svg { margin-bottom: 5px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .profile-shelves button:hover img { transform: scale(1.06); }
+}
+.editor-head { justify-content: space-between; }
+.editor-head h2 { margin: 0; }
+.profile-editor legend { font-size: 14px; margin-bottom: 10px; }
+.portrait-options { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; }
+.portrait-options button { border-radius: 50%; aspect-ratio: 1; padding: 3px; overflow: hidden; }
+.profile-editor :is(input,textarea) { font-size: 16px; }
+body:has(.profile-editor[open]) { overflow: hidden; }
+@media(max-width: 950px) {
+  .profile-shelves { gap: 14px; }
+  .profile-shelves button { aspect-ratio: 1.4; }
+  .profile-link { margin-left: 3px; }
+}
+@media(max-width:700px) {
+  .profile-banner { height: 174px; background-image: linear-gradient(0deg,var(--bg),transparent 55%),url("/artwork/elden-ring-wide-800.webp"); }
+  .profile .profile-info { margin-top: -62px; }
+  .profile-picture { width: 102px; }
+  .edit-profile { top: 68px; font-size: 13px; padding: 0 12px; }
+  .profile-info h1 { font-size: 46px; padding: 0; }
+  .profile-info dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; margin: 22px 0 12px; }
+  .profile-info dl div { flex-direction: column; align-items: center; gap: 2px; }
+  .profile-info dl div + div { padding-left: 0; }
+  .profile-info dt { font-size: 12px; }
+  .profile-switch { gap: 20px; font-size: 14px; margin-bottom: 16px; }
+  .profile-switch button[aria-label] { width: 42px; justify-content: center; }
+  .profile-switch button span { display: none; }
+  .profile-shelves { grid-template-columns: 1fr; }
+  .profile-shelves button { aspect-ratio: auto; height: clamp(126px,36vw,175px); padding: 19px; }
+  .profile-shelves strong { font-size: 32px; }
+  .portrait-options { grid-template-columns: repeat(4,1fr); }
+}
+@media(max-width: 370px) {
+  .head .brand { font-size: 18px; gap: 4px; }
+  .head .brand-mark { width: 23px; }
+  .head .actions > :is(.icon-button,.share,.profile-link) { width: 39px; height: 39px; margin: 0; }
+}

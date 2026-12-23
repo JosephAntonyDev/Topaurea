@@ -26,6 +26,8 @@ import type { TopItem } from "./domain/models/TopItem";
 import { Artwork, BrandMark } from "./views/components/editorial/Identity";
 import { CollectionDialogs } from "./views/components/editorial/CollectionDialogs";
 import "./App.css";
+import { readProfile } from "./data/profile";
+import { Profile, Avatar } from "./views/Profile";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const views = [
@@ -68,8 +70,13 @@ function Backdrop({ item }: { item: TopItem }) {
 }
 
 export function App() {
+  const [profile, setProfile] = useState(readProfile);
+  const [inProfile, setInProfile] = useState(() => new URLSearchParams(location.search).get("vista") === "perfil");
   const detail = useItemDetailViewModel();
   const vm = useCategoryViewModel(categoryFromUrl(), detail.favoriteIds);
+  const savedItems = inProfile
+    ? vm.categories.flatMap(c => c.items.filter(entry => detail.isFavorite(entry.id)))
+    : [];
   const [dialog, setDialog] = useState<
     "share" | "create" | "brand" | "about" | null
   >(null);
@@ -161,6 +168,8 @@ export function App() {
   }
   function select(id: string) {
     const url = new URL(location.href);
+    url.searchParams.delete("vista");
+    setInProfile(false);
     url.searchParams.set("coleccion", id);
     url.hash = "";
     if (url.href !== location.href) history.pushState(null, "", url);
@@ -170,11 +179,14 @@ export function App() {
   }
   useEffect(() => {
     const back = () => {
+      setInProfile(new URLSearchParams(location.search).get("vista") === "perfil");
+      detail.closeDetail();
+      setDialog(null);
       vm.setActiveCategoryId(categoryFromUrl());
       reset();
     };
     const key = (e: KeyboardEvent) => {
-      if (document.querySelector("dialog[open]")) return;
+      if (inProfile || document.querySelector("dialog[open]")) return;
       if (e.key === "/" && !(e.target instanceof HTMLInputElement)) {
         e.preventDefault();
         setSearch(true);
@@ -200,8 +212,8 @@ export function App() {
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
-    document.title = (category?.shortName || "Colecciones") + " · Topáurea";
-  }, [category]);
+    document.title = (inProfile ? "Mi perfil" : category?.shortName || "Colecciones") + " · Topáurea";
+  }, [category, inProfile]);
   function favorite(id: string) {
     setToast(
       detail.isFavorite(id)
@@ -236,7 +248,7 @@ export function App() {
   return (
     <>
       <a href="#collection" className="skip">
-        Ir al ranking
+        {inProfile ? "Ir al perfil" : "Ir al ranking"}
       </a>
       <header className="mast">
         <div className="wrap head">
@@ -252,7 +264,7 @@ export function App() {
             {vm.categories.map((c) => (
               <button
                 key={c.id}
-                aria-current={category?.id === c.id ? "page" : undefined}
+                aria-current={!inProfile && category?.id === c.id ? "page" : undefined}
                 onClick={() => select(c.id)}
               >
                 {c.id === "cinema" ? <Film /> : c.id === "videogames" ? <Gamepad2 /> : c.id === "characters" ? <Users /> : <Layers />}
@@ -269,6 +281,11 @@ export function App() {
             </button>
           </nav>
           <div className="actions">
+            {inProfile ? (
+              <button className="profile-return" onClick={() => select(vm.activeCategoryId)}>
+                <ChevronLeft size={18} /> Volver
+              </button>
+            ) : <>
             <button
               id="find"
               className="icon-button"
@@ -303,10 +320,37 @@ export function App() {
               <Share2 size={17} />
               <span>Compartir</span>
             </button>
+            </>}
+            <a
+              className="profile-link"
+              aria-label="Mi perfil"
+              title="Mi perfil"
+              aria-current={inProfile ? "page" : undefined}
+              href={`?vista=perfil&coleccion=${encodeURIComponent(vm.activeCategoryId)}`}
+              onClick={event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                if (!inProfile) history.pushState(null, "", event.currentTarget.href);
+                setInProfile(true);
+                window.scrollTo(0, 0);
+              }}
+            >
+              <Avatar profile={profile} />
+            </a>
           </div>
         </div>
       </header>
-      <main>
+      {inProfile ? (
+        <Profile
+          profile={profile}
+          onSave={setProfile}
+          categories={vm.categories}
+          favorites={savedItems}
+          select={select}
+          open={detail.openDetail}
+          create={() => setDialog("create")}
+        />
+      ) : <main>
         {search && (
           <div className="wrap search">
             <Search />
@@ -593,7 +637,7 @@ export function App() {
             </div>
           )}
         </section>
-      </main>
+      </main>}
       <footer className="wrap">
         <div className="brand">
           <BrandMark />
@@ -608,7 +652,7 @@ export function App() {
         onClose={() => setDialog(null)}
         detail={detail}
         category={category}
-        items={results}
+        items={inProfile ? savedItems : results}
         onFavorite={favorite}
         onAddCategory={async (c) => {
           await vm.addNewCategory(c);
