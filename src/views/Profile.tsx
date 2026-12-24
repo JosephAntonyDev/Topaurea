@@ -13,6 +13,9 @@ export function Avatar({ profile }: { profile: Identity }) {
 }
 
 interface Props {
+  visitor: string | null;
+  visit: (id: string | null) => void;
+  openFriendItem: (entry: TopItem, list: TopItem[]) => void;
   profile: Identity;
   onSave: (data: Identity) => void;
   categories: Category[];
@@ -22,13 +25,18 @@ interface Props {
   create: () => void;
 }
 
-export function Profile({ profile, onSave, categories, favorites, select, open, create }: Props) {
+export function Profile({ profile, onSave, categories, favorites, select, open, create, visitor, visit, openFriendItem }: Props) {
   const editor = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState(profile);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState("collections");
+  const [tab, setTab] = useState(visitor ? "friends" : "collections");
+  const [query, setQuery] = useState("");
   const characters = categories.find(c => c.id === "characters")?.items ?? [];
   const total = categories.reduce((sum, category) => sum + category.items.length, 0);
+
+  const social = <Friends visitor={visitor} categories={categories} open={openFriendItem}
+    visit={id => { setTab("friends"); visit(id); }} query={query} setQuery={setQuery} />;
+  if (visitor) return <main className="profile" id="collection">{social}</main>;
 
   return (
     <main className="profile" id="collection">
@@ -62,7 +70,7 @@ export function Profile({ profile, onSave, categories, favorites, select, open, 
           <button aria-pressed={tab === "friends"} onClick={() => setTab("friends")}>Amigos</button>
           {tab === "collections" && <button onClick={create} aria-label="Nueva colección"><Plus size={18} /><span>Nueva colección</span></button>}
         </div>
-        {tab === "friends" ? <Friends /> : tab === "collections" ? (
+        {tab === "friends" ? social : tab === "collections" ? (
           <div className="profile-shelves">
             {categories.map(c => (
               <button key={c.id} onClick={() => select(c.id)}>

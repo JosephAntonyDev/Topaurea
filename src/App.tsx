@@ -71,6 +71,16 @@ function Backdrop({ item }: { item: TopItem }) {
 
 export function App() {
   const [profile, setProfile] = useState(readProfile);
+  const [visitor, setVisitor] = useState(() => new URLSearchParams(location.search).get("amigo"));
+  const [friendItems, setFriendItems] = useState<TopItem[]>([]);
+  function visit(id: string | null) {
+    const url = new URL(location.href);
+    if (id) url.searchParams.set("amigo", id);
+    else url.searchParams.delete("amigo");
+    history.pushState(null, "", url);
+    setVisitor(id);
+    window.scrollTo(0, 0);
+  }
   const [inProfile, setInProfile] = useState(() => new URLSearchParams(location.search).get("vista") === "perfil");
   const detail = useItemDetailViewModel();
   const vm = useCategoryViewModel(categoryFromUrl(), detail.favoriteIds);
@@ -169,6 +179,8 @@ export function App() {
   function select(id: string) {
     const url = new URL(location.href);
     url.searchParams.delete("vista");
+    url.searchParams.delete("amigo");
+    setVisitor(null);
     setInProfile(false);
     url.searchParams.set("coleccion", id);
     url.hash = "";
@@ -179,6 +191,7 @@ export function App() {
   }
   useEffect(() => {
     const back = () => {
+      setVisitor(new URLSearchParams(location.search).get("amigo"));
       setInProfile(new URLSearchParams(location.search).get("vista") === "perfil");
       detail.closeDetail();
       setDialog(null);
@@ -282,7 +295,7 @@ export function App() {
           </nav>
           <div className="actions">
             {inProfile ? (
-              <button className="profile-return" onClick={() => select(vm.activeCategoryId)}>
+              <button className="profile-return" onClick={() => visitor ? visit(null) : select(vm.activeCategoryId)}>
                 <ChevronLeft size={18} /> Volver
               </button>
             ) : <>
@@ -325,11 +338,12 @@ export function App() {
               className="profile-link"
               aria-label="Mi perfil"
               title="Mi perfil"
-              aria-current={inProfile ? "page" : undefined}
+              aria-current={inProfile && !visitor ? "page" : undefined}
               href={`?vista=perfil&coleccion=${encodeURIComponent(vm.activeCategoryId)}`}
               onClick={event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
+                if (inProfile && visitor) return visit(null);
                 if (!inProfile) history.pushState(null, "", event.currentTarget.href);
                 setInProfile(true);
                 window.scrollTo(0, 0);
@@ -342,6 +356,12 @@ export function App() {
       </header>
       {inProfile ? (
         <Profile
+          visitor={visitor}
+          visit={visit}
+          openFriendItem={(entry, list) => {
+            setFriendItems(list);
+            detail.openDetail(entry);
+          }}
           profile={profile}
           onSave={setProfile}
           categories={vm.categories}
@@ -652,7 +672,7 @@ export function App() {
         onClose={() => setDialog(null)}
         detail={detail}
         category={category}
-        items={inProfile ? savedItems : results}
+        items={inProfile ? (visitor ? friendItems : savedItems) : results}
         onFavorite={favorite}
         onAddCategory={async (c) => {
           await vm.addNewCategory(c);

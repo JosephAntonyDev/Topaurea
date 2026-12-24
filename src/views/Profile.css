@@ -188,3 +188,28 @@ body:has(.profile-editor[open]) { overflow: hidden; }
   .friends li { font-size: 14px; }
   .friends small { font-size: 12px; }
 }
+
+.friend-search {
+  display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  color: var(--muted); margin-bottom: 12px;
+}
+.friend-search:focus-within { border-color: var(--orange); }
+.friend-search input { height: 50px; flex: 1; min-width: 0; outline: none; color: white; }
+.friend-person {
+  display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;
+  text-align: left; overflow-wrap: anywhere;
+}
+.friend-person:hover, .visitor .profile-return:hover { color: var(--orange); }
+.friend-person img { flex-shrink: 0; }
+.friend-badge { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #ff976d; }
+.visitor > .profile-return { margin-top: 12px; }
+.visitor .gallery { margin-top: 12px; }
+.friends [role=status], .profile-info [role=status] { font-size: 14px; color: #ff976d; }
+.friends [role=status]:not(:empty), .profile-info [role=status]:not(:empty) { margin-top: 12px; }
+@media (max-width: 1250px) {
+  .friends ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 830px) {
+  .friends ul { grid-template-columns: 1fr; }
+}
