@@ -28,6 +28,7 @@ import { CollectionDialogs } from "./views/components/editorial/CollectionDialog
 import "./App.css";
 import { readProfile } from "./data/profile";
 import { Profile, Avatar } from "./views/Profile";
+import { Notifications } from "./views/Notifications";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const views = [
@@ -73,11 +74,16 @@ export function App() {
   const [profile, setProfile] = useState(readProfile);
   const [visitor, setVisitor] = useState(() => new URLSearchParams(location.search).get("amigo"));
   const [friendItems, setFriendItems] = useState<TopItem[]>([]);
-  function visit(id: string | null) {
+  const [visitKey, setVisitKey] = useState(0);
+  function visit(id: string | null, shelf?: string) {
     const url = new URL(location.href);
+    url.searchParams.set("vista", "perfil");
+    url.hash = "";
     if (id) url.searchParams.set("amigo", id);
     else url.searchParams.delete("amigo");
-    history.pushState(null, "", url);
+    history.pushState({ shelf }, "", url);
+    setInProfile(true);
+    setVisitKey(k => k + 1);
     setVisitor(id);
     window.scrollTo(0, 0);
   }
@@ -191,6 +197,7 @@ export function App() {
   }
   useEffect(() => {
     const back = () => {
+      setVisitKey(k => k + 1);
       setVisitor(new URLSearchParams(location.search).get("amigo"));
       setInProfile(new URLSearchParams(location.search).get("vista") === "perfil");
       detail.closeDetail();
@@ -334,6 +341,7 @@ export function App() {
               <span>Compartir</span>
             </button>
             </>}
+            <Notifications visit={visit} />
             <a
               className="profile-link"
               aria-label="Mi perfil"
@@ -356,6 +364,7 @@ export function App() {
       </header>
       {inProfile ? (
         <Profile
+          visitKey={visitKey}
           visitor={visitor}
           visit={visit}
           openFriendItem={(entry, list) => {

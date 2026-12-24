@@ -13,6 +13,7 @@ export function Avatar({ profile }: { profile: Identity }) {
 }
 
 interface Props {
+  visitKey: number;
   visitor: string | null;
   visit: (id: string | null) => void;
   openFriendItem: (entry: TopItem, list: TopItem[]) => void;
@@ -25,7 +26,7 @@ interface Props {
   create: () => void;
 }
 
-export function Profile({ profile, onSave, categories, favorites, select, open, create, visitor, visit, openFriendItem }: Props) {
+export function Profile({ profile, onSave, categories, favorites, select, open, create, visitor, visit, visitKey, openFriendItem }: Props) {
   const editor = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState(profile);
   const [error, setError] = useState("");
@@ -34,7 +35,7 @@ export function Profile({ profile, onSave, categories, favorites, select, open, 
   const characters = categories.find(c => c.id === "characters")?.items ?? [];
   const total = categories.reduce((sum, category) => sum + category.items.length, 0);
 
-  const social = <Friends visitor={visitor} categories={categories} open={openFriendItem}
+  const social = <Friends key={visitKey} visitor={visitor} categories={categories} open={openFriendItem}
     visit={id => { setTab("friends"); visit(id); }} query={query} setQuery={setQuery} />;
   if (visitor) return <main className="profile" id="collection">{social}</main>;
 

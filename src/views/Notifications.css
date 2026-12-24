@@ -1,0 +1,57 @@
+.notification-bell { position: relative; margin-left: 6px; }
+.notification-bell span {
+  position: absolute; top: 0; right: 0; min-width: 18px; padding: 0 4px;
+  background: var(--orange); border-radius: 20px; color: var(--bg);
+  font: 800 11px/18px DM; box-shadow: 0 0 0 2px var(--bg);
+}
+body:has(.notifications[open]) { overflow: hidden; }
+dialog.notifications {
+  position: fixed; inset: 82px max(4vw, (100vw - 1500px)/2) auto auto;
+  margin: 0; width: min(430px, 95vw); max-height: calc(100dvh - 100px);
+  scrollbar-width: thin;
+}
+.notifications::backdrop { backdrop-filter: blur(3px); }
+.inbox { padding: 22px; }
+.inbox-head, .inbox-tools, .inbox-tools button, .inbox-entry, .inbox-actions, .inbox-actions button {
+  display: flex; align-items: center; gap: 8px;
+}
+.inbox-head, .inbox-tools { justify-content: space-between; }
+.inbox-head h2 { font: 400 38px/1 var(--serif); }
+.inbox-tools { font-size: 13px; color: var(--muted); min-height: 46px; }
+.inbox-tools button { color: #ff996e; min-height: 44px; font-weight: 650; }
+.inbox li { border-top: 1px solid var(--line); padding: 16px 0; }
+.inbox-entry { text-align: left; gap: 14px; width: 100%; font-size: 14px; color: #c0c2cb; }
+.inbox-entry strong { color: white; }
+.inbox-entry:hover strong { color: #ff996e; }
+.inbox-avatar { position: relative; flex: none; }
+.inbox-avatar img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+.inbox-avatar svg {
+  position: absolute; bottom: -2px; right: -2px; color: var(--orange);
+  background: #28262d; border-radius: 50%; padding: 4px; box-shadow: 0 0 0 2px var(--paper);
+}
+.inbox-dot { margin-left: auto; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.inbox-actions { margin: 12px 0 0 62px; }
+.inbox-actions button { justify-content: center; flex: 1; background: #292b35; min-height: 42px; border-radius: 12px; font-size: 14px; font-weight: 700; }
+.inbox-actions button:first-child { background: var(--orange); color: var(--bg); }
+.inbox [role=status] { color: #ffa57e; font-size: 14px; }
+.inbox .demo-note { margin-top: 12px; font-size: 12px; }
+@media(max-width: 1120px) {
+  .head .share span { display: none; }
+  .head .share { border: 0; margin: 0; padding: 0; width: 42px; }
+  .notification-bell { margin-left: 0; }
+}
+@media(max-width: 700px) {
+  dialog.notifications { inset: auto 0 0; width: 100%; height: 95dvh; max-height: 95dvh; }
+  .inbox { padding: 18px 5vw; }
+}
+@media(max-width: 414px) {
+  .head .actions > :is(.share,.icon-button,.profile-link) { width: 39px; height: 39px; margin: 0; }
+  .head .brand { font-size: 18px; gap: 5px; }
+  .head .brand-mark { width: 24px; }
+  .inbox-actions { margin-left: 0; }
+  .inbox-tools { font-size: 12px; }
+}
+@media(max-width: 348px) {
+  .head .brand { font-size: 0; gap: 0; width: 40px; }
+  .head .brand-mark { width: 32px; }
+}

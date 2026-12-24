@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronLeft, Search, UserPlus, Check, Globe, Lock, Settin
 
 import type { Category } from "../domain/models/Category";
 import type { TopItem } from "../domain/models/TopItem";
+import { people, useSocial, type Person } from "../data/social";
 import { Artwork } from "./components/editorial/Identity";
 
 const audiences = [
@@ -12,7 +13,7 @@ const audiences = [
 ];
 const defaults = { privacy: "Privado", requests: true, favorites: false };
 const settingsKey = "topaurea_settings";
-const friendsKey = "topaurea_demo_requests";
+
 
 function read<T extends object>(key: string, initial: T): T {
   try {
@@ -78,37 +79,6 @@ export function ProfileSettings() {
   );
 }
 
-type Status = "pending" | "accepted" | "ignored";
-interface Person {
-  name: string;
-  id: string;
-  interest: string;
-  privacy: "Público" | "Solo amigos" | "Privado";
-  picks: string[];
-  favorites?: string[];
-}
-
-const people: Person[] = [
-  { name: "Luna Vega", id: "killua-zoldyck", interest: "Anime y manga", privacy: "Solo amigos",
-    picks: ["killua-zoldyck","gojo-satoru","kakashi-hatake","nier-automata","elden-ring"], favorites: ["killua-zoldyck","nier-automata"] },
-  { name: "Leo Ortiz", id: "kakashi-hatake", interest: "Videojuegos", privacy: "Público",
-    picks: ["elden-ring","minecraft","subnautica-2","red-dead-redemption-2","interstellar"] },
-  { name: "Mara Cruz", id: "rick-sanchez", interest: "Cine y series", privacy: "Privado", picks: [] },
-  { name: "Nico Reyes", id: "goku-ultra-instinct", interest: "Anime y videojuegos", privacy: "Solo amigos",
-    picks: ["goku-ultra-instinct","garou","brawl-stars","roblox"], favorites: ["garou","roblox"] },
-  { name: "Alba Torres", id: "sylphiette-greyrat", interest: "Fantasía", privacy: "Público",
-    picks: ["sylphiette-greyrat","elden-ring","gojo-satoru"], favorites: ["elden-ring"] },
-  { name: "Sofía Marín", id: "gojo-satoru", interest: "Ciencia ficción", privacy: "Solo amigos",
-    picks: ["interstellar","blade-runner-2049","rick-y-morty","nier-automata","subnautica-2"], favorites: ["interstellar","subnautica-2"] },
-  { name: "Diego Ríos", id: "garou", interest: "Acción y aventura", privacy: "Público",
-    picks: ["garou","kakashi-hatake","red-dead-redemption-2","elden-ring"], favorites: ["garou"] },
-  { name: "Valeria Sol", id: "lelouch-vi-britannia", interest: "Misterio", privacy: "Solo amigos",
-    picks: ["el-mentalista","el-muro-negro","william-james-moriarty"] },
-];
-const existingFriends = new Set(["killua-zoldyck", "kakashi-hatake", "rick-sanchez"]);
-const initial: Record<string, Status> = {
-  "goku-ultra-instinct": "pending", "sylphiette-greyrat": "pending",
-};
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 interface FriendsProps {
@@ -121,17 +91,12 @@ interface FriendsProps {
 }
 
 export function Friends({ visitor, visit, query, setQuery, categories, open }: FriendsProps) {
-  const [status, setStatus] = useState(() => read(friendsKey, initial));
-  const [error, setError] = useState(false);
-  const [section, setSection] = useState("collections");
+  const { relation, respondTo, error } = useSocial();
+  const [section, setSection] = useState<string>(history.state?.shelf || "collections");
   const [message, setMessage] = useState("");
-  const relation = (p: Person) => status[p.id] ?? (existingFriends.has(p.id) ? "accepted" : "ignored");
-  function respond(person: Person, answer: Status) {
-    const updated = {...status, [person.id]: answer};
-    setStatus(updated);
+  function respond(person: Person, answer: "accepted" | "ignored") {
+    respondTo(person, answer);
     setMessage(answer === "accepted" ? person.name + " ahora está en tus amigos." : "Solicitud ignorada.");
-    try { localStorage.setItem(friendsKey, JSON.stringify(updated)); }
-    catch { setError(true); }
   }
   const feedback = <div role="status">{message}{error && " No se pudo guardar en el navegador."}</div>;
   function actions(person: Person) {
